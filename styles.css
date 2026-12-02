@@ -1,0 +1,36 @@
+/* MissionStaff training site styles. Colors are the variables in :root; edit them here. */
+@font-face{font-family:'Jost';font-weight:100 900;font-display:swap;src:url('jost.woff2') format('woff2')}
+
+@font-face{font-family:'Roboto';font-weight:100 900;font-display:swap;src:url('roboto.woff2') format('woff2')}
+
+@font-face{font-family:'Oswald';font-weight:200 700;font-display:swap;src:url('oswald.woff2') format('woff2')}
+:root{--dk:#25363E;--teal:#B9CCCC;--tint:#DCE7E7;--pink:#FF7590;--bg:#FAFAF7;--ink:#232323;--muted:#424242;--line:#98A2B3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Roboto',Helvetica,Arial,sans-serif;font-size:18px;line-height:1.45}
+header{display:flex;align-items:center;gap:16px;padding:14px 32px;background:var(--teal);color:var(--dk);border-bottom:6px solid var(--pink)}
+header img{width:60px;height:60px;flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-family:'Jost',Futura,Helvetica,Arial,sans-serif;font-weight:800;font-size:24px}
+.tag{margin-left:auto;font-family:'Oswald',Impact,sans-serif;font-weight:700;font-size:16px;letter-spacing:.25em;color:var(--dk)}
+main{max-width:900px;margin:0 auto;padding:36px 24px 56px}
+h1{margin:0 0 8px;font-family:'Jost',Futura,Helvetica,Arial,sans-serif;font-weight:800;font-size:40px;line-height:1.15;color:var(--dk)}
+.lead{margin:0 0 28px;font-size:20px;color:var(--muted)}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.card{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-left:8px solid var(--pink);border-radius:12px;padding:18px 20px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--dk);color:#fff;font-family:'Jost',sans-serif;font-weight:800;font-size:22px;display:grid;place-items:center}
+.txt{flex:1;min-width:0}
+h2{margin:0 0 2px;font-family:'Jost',Futura,Helvetica,Arial,sans-serif;font-weight:700;font-size:26px;line-height:1.2;color:var(--dk)}
+.txt p{margin:0;color:var(--muted);font-size:18px}
+.btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 24px;background:var(--dk);color:#fff;border:2px solid var(--dk);border-radius:8px;font-size:20px;font-weight:700;text-decoration:none}
+.btn:hover{background:#346971;border-color:#346971}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.soon{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:var(--tint);color:var(--dk);border:2px solid var(--line);border-radius:8px;font-size:18px;font-weight:700}
+.off .num{background:#5b6b72}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:16px}
+@media (max-width:640px){header{padding:12px 16px}
+.tag{display:none}
+h1{font-size:32px}
+.card{flex-wrap:wrap}
+.txt{flex-basis:calc(100% - 70px)}
+.btn,.soon{margin-left:62px}
+}
