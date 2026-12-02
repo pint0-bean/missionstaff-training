@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourcing: Decisions and Time | MissionStaff New-Hire Training</title>
+<style>
+@font-face{font-family:'Jost';font-weight:100 900;font-display:swap;src:url('jost.woff2') format('woff2')}
+@font-face{font-family:'Roboto';font-weight:100 900;font-display:swap;src:url('roboto.woff2') format('woff2')}
+:root{--dk:#25363E;--teal:#B9CCCC;--tint:#DCE7E7;--pink:#FF7590;--bg:#FAFAF7;--ink:#232323;--muted:#424242;--line:#98A2B3;--ctl:#5B6B72;--ok-bg:#E3F4EA;--ok-fg:#14532D;--no-bg:#FBE9E7;--no-fg:#7A1F14;--head:'Jost','Futura',Helvetica,Arial,sans-serif;--body:'Roboto',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.45}
+button,select{font-family:inherit}
+*:focus-visible{outline:4px solid #C2410C;outline-offset:3px}
+a{color:#346971}a:hover{color:var(--dk)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{display:flex;align-items:center;gap:16px;padding:14px 32px;background:var(--teal);color:var(--dk);border-bottom:6px solid var(--pink)}
+header img{width:60px;height:60px;display:block;flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-family:var(--head);font-weight:800;font-size:24px}
+.brand span{font-size:18px}
+.tag{margin-left:auto;font-size:18px;letter-spacing:.25em;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{padding-top:20px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 6px;font-size:18px;font-weight:700;color:var(--dk);text-decoration:underline;text-underline-offset:3px}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:18px;font-weight:700}
+.meta .sec{color:var(--muted)}
+.pb{height:12px;border-radius:6px;background:#D0D5DD;margin-top:6px;overflow:hidden}
+.pb div{height:100%;background:var(--pink)}
+main{margin:20px auto 48px}
+#slide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px}
+h1{margin:0 0 4px;font-family:var(--head);font-weight:800;font-size:38px;line-height:1.15;color:var(--dk);outline-offset:6px}
+h2{margin:0 0 14px;font-family:var(--head);font-weight:700;font-size:28px;line-height:1.2;color:var(--dk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;margin-top:20px;align-items:start}
+.audio{margin:0 0 20px;padding:14px 16px;background:var(--tint);border:2px solid var(--dk);border-radius:12px}
+.audio .lab{font-weight:700;font-size:20px;margin-bottom:8px;color:var(--dk)}
+.audio .soon{margin:0 0 4px;font-size:18px;color:var(--muted)}
+.audio .tr{margin-top:8px;padding:14px 18px;background:#fff;border-radius:8px;font-size:20px}
+.audio .tr p{margin:0 0 12px}.audio .tr p:last-child{margin:0}
+.btn{min-height:48px;padding:10px 20px;border-radius:8px;font-size:20px;font-weight:700;cursor:pointer;border:2px solid var(--dk);background:#fff;color:var(--dk)}
+.btn:hover{background:var(--tint)}
+.btn.dark{background:var(--dk);color:#fff}.btn.dark:hover{background:#346971;border-color:#346971}
+.btn.pink{background:var(--pink);color:var(--ink);border-color:var(--ink)}.btn.pink:hover{background:#FF93A8}
+.btn:disabled{cursor:not-allowed;color:#5B6B72;border-color:#98A2B3;background:#F2F4F7}
+.btn.big{min-height:52px;padding:10px 24px}
+.tog{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;background:#fff;color:var(--dk);border:2px solid var(--dk);border-radius:8px;font-size:20px;font-weight:700;text-align:left;cursor:pointer}
+.tog:hover{background:var(--tint)}
+.tog .sign{font-size:26px;line-height:1}
+.panel{margin-top:8px;padding:14px 18px;background:var(--tint);border-radius:8px;font-size:20px}
+.panel p{margin:0}.panel ul{margin:0;padding-left:24px}.panel li{margin:4px 0}
+.revs{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.revs.first{margin-top:0}
+.intro{margin:0 0 18px;font-size:22px;line-height:1.45}
+ul.bul{margin:0;padding-left:28px;font-size:22px;line-height:1.45}
+ul.bul li{margin-bottom:14px}
+.trade{margin:20px 0 4px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.trade li{display:flex;align-items:center;gap:10px}
+.trade .side{flex:1;text-align:center;background:var(--tint);border:2px solid var(--dk);border-radius:10px;padding:14px 10px;font-size:20px;font-weight:700;color:var(--dk)}
+.trade .vs{flex:none;background:var(--pink);color:var(--ink);border-radius:20px;padding:4px 12px;font-size:18px;font-weight:800}
+.flow{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:20px 0 4px}
+.flow .box{background:var(--tint);border:2px solid var(--dk);border-radius:10px;padding:10px 14px;font-size:18px;line-height:1.3;min-width:260px}
+.flow .arr{font-size:24px;line-height:1;font-weight:700;color:var(--dk);margin-left:24px}
+.dark-card{background:var(--dk);color:#fff;border-radius:14px;padding:24px;border-bottom:8px solid var(--pink);margin-bottom:16px}
+.dark-card .t{font-family:var(--head);font-weight:700;font-size:26px;line-height:1.2;margin-bottom:14px}
+.dark-card p{margin:0;font-size:22px;line-height:1.45}
+.dark-card ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.dark-card li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-size:20px;line-height:1.35}
+.dark-card .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pink);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:20px}
+.dl{display:block;width:100%;text-align:center;text-decoration:none;min-height:52px;padding:12px 24px;background:var(--pink);color:var(--ink);border:2px solid var(--pink);border-radius:8px;font-size:20px;font-weight:700}
+.dl:hover{background:#FF93A8;border-color:#FF93A8;color:var(--ink)}
+.dark-card img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 18px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.right .revs{margin-top:16px}
+.quiz{margin-top:28px;border:2px solid var(--dk);border-radius:12px;padding:20px 24px}
+.quiz .kick{font-weight:700;color:var(--dk);font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+.quiz .pr{margin:6px 0 14px;font-size:21px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.opts.stack{grid-template-columns:1fr}
+.opt{text-align:left;min-height:48px;padding:12px 16px;font-size:20px;line-height:1.35;color:var(--ink);background:#fff;border:2px solid var(--ctl);border-radius:8px;cursor:pointer}
+.opt:hover{background:#F2F7F7}
+.opt[aria-pressed=true]{background:var(--tint);border:3px solid var(--dk);padding:11px 15px}
+.fb{margin-top:14px;padding:14px 16px;border-radius:8px;border:2px solid}
+.fb.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-fg)}
+.fb.no{background:var(--no-bg);color:var(--no-fg);border-color:var(--no-fg)}
+.rows{display:flex;flex-direction:column;gap:14px}
+.row{border:2px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.row.ok{background:var(--ok-bg)}.row.no{background:var(--no-bg)}
+.row .q{font-weight:700;font-size:20px;margin-bottom:8px}
+.row select{width:100%;max-width:420px;min-height:44px;font-size:18px;padding:6px;border:2px solid var(--ctl);border-radius:8px;background:#fff;color:var(--ink)}
+.row .why{margin:8px 0 0;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:24px;border-top:2px solid #D0D5DD}
+.practice{margin-top:20px;padding:18px;border-radius:12px;background:var(--tint);border:2px solid var(--dk)}
+.tip{margin:14px 4px 0;font-size:18px;color:var(--muted)}
+@media (max-width:640px){header{padding:12px 16px}.tag{display:none}h1{font-size:30px}#slide{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="MissionStaff logo: the letter M in a circle">
+  <div class="brand"><b>MissionStaff</b><span>New-hire training · Sourcing: decisions and time</span></div>
+  <span class="tag" aria-hidden="true">YOUR SUCCESS. OUR MISSION.</span>
+</header>
+<div class="wrap top">
+  <a class="back" href="./">← All modules</a>
+  <div class="meta"><span class="sec" id="seclabel"></span><span id="ptext" aria-hidden="true"></span></div>
+  <div class="pb" role="progressbar" id="pb" aria-label="Training progress" aria-valuemin="1"><div id="pbf"></div></div>
+</div>
+<main class="wrap">
+  <section id="slide" aria-label="Slide"></section>
+  <p class="tip">Tip: use the Left and Right arrow keys to move between slides. Tab and Enter work on every button.</p>
+</main>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+<noscript><p style="padding:24px">This training needs JavaScript. Please turn it on and reload.</p></noscript>
+
+<script>
+/* ============ CONTENT ============ */
+/* To add narration later: set AUDIO[slideNumber-1] to an mp3 path, for example AUDIO[0]='audio/sourcing-1.mp3'. The play button appears on its own. */
+const AUDIO = [];
+
+const SECTIONS = {1:'Section 1 of 2 · Thinking before searching', 2:'Section 2 of 2 · Making the calls'};
+
+const S = [
+/* 1 */
+{ sec:1, title:'Overview: what "done" means', audioLabel:'Overview',
+  bullets:[
+   'For a given search, "done" means you have identified and submitted 4 to 6 candidates who fit the role.',
+   'Sourcing does not stop there. If submitted candidates do not work out, you go back and search again.',
+   'You keep sourcing daily until the Account Manager is satisfied with the pool, the role is filled (by MissionStaff or elsewhere), or the client closes the req.'],
+  card:{title:'What this module trains', items:[
+   'Critical thinking: judge who is truly a fit','Time management: spend your hour where it pays off','Decision making: know when to push, pause or escalate']},
+  reveals:[{label:'Key terms', terms:true, items:[
+   'Job requisition (req): the client\'s formal request to fill a role.',
+   'Must-have: a requirement with no flexibility.',
+   'Soft search: an early, light search for intel, sometimes before the intake takes place.',
+   'Submittal: a candidate you submit to the client, through the Account Manager.',
+   'Bullhorn: the system where we keep candidates, screening questions on postings, and submittals.',
+   'Outreach list: a LinkedIn project (or similar) where you track the qualified people you plan to message.',
+   'Referral program: MissionStaff\'s program for referrals. It is a sourcing channel and a way to recover when a strong candidate is not available.']}],
+  transcript:[
+   'Sourcing is how you find and reach the right candidates for a role. For a given search, you are done when you have identified and submitted four to six candidates who fit.',
+   'But a placement is the real goal, so sourcing is ongoing. If submitted candidates do not work out, you go back and search again. You keep going each day until the Account Manager is satisfied with the pool, the role is filled, by MissionStaff or someone else, or the client closes the req.',
+   'This module is less about the clicks of searching and more about how you think: who is truly a fit, where your time goes, and when to push, pause or raise a flag.'],
+  quiz:{kind:'conf', title:'Confidence check', prompt:'How ready do you feel to decide who is worth contacting for a role?', options:[
+   {text:'1 - Not at all ready', why:'That is fine. This module is built to practice exactly that. Work through each scenario and read the reasoning.'},
+   {text:'2 - A little ready', why:'A start. Pay close attention to the fit call on slide 7.'},
+   {text:'3 - Somewhat ready', why:'Getting there. The scenarios ahead will show you where you are least sure.'},
+   {text:'4 - Mostly ready', why:'Good. Use the scenarios to pressure-test your instincts.'},
+   {text:'5 - Fully ready', why:'Great. Check yourself against the scenarios, and help a teammate who is newer.'}]}
+},
+/* 2 */
+{ sec:1, title:'Trigger and the clock: when to start', audioLabel:'Trigger and timing',
+  bullets:[
+   'A new job requisition usually triggers sourcing. Ideally it starts after the intake meeting.',
+   'Some clients and roles go straight to sourcing with no intake. If you have worked a similar role and know it well, you may start as soon as it is assigned, sometimes with a "soft search" for intel.',
+   'Your goal: sourced candidates within 24 to 48 hours of the job opening or the intake.',
+   'After that, sourcing is daily: often 1 to 2 intensive days, then about an hour a day until the role closes.'],
+  flow:{aria:'Timeline with 3 stages. Stage 1: the req is assigned or the intake is held, and the clock starts. Stage 2: within 24 to 48 hours, you have sourced candidates, after often 1 to 2 intensive days. Stage 3: after that, about an hour a day until the role fills or closes. A text version is available below.',
+   steps:[{who:'Req assigned or intake held',what:'The clock starts'},{who:'First 24 to 48 hours',what:'Sourced candidates in hand (often 1 to 2 intensive days)'},{who:'After that',what:'About an hour a day until the role fills or closes'}]},
+  note:{title:'Good to know', text:'Timing varies with how hard the search is, how likely the role is to fill, and how many other recruiters, internal or external, are also working it.'},
+  reveals:[
+   {label:'Text version of the timeline', items:['Stage 1. The req is assigned or the intake is held. The clock starts.','Stage 2. Within 24 to 48 hours you have sourced candidates, after often 1 to 2 intensive days.','Stage 3. After that, about an hour a day until the role fills or closes.']},
+   {label:'What is a soft search?', right:true, text:'A light, early search to gather intel. If you have worked a similar role before, you may do one even before the intake takes place.'}],
+  transcript:[
+   'A new job requisition usually kicks off sourcing, and ideally it starts after the intake meeting. Some clients and roles skip the intake. If you have worked a similar role and know it well, you can begin as soon as it is assigned, sometimes with a soft search to gather intel.',
+   'Your goal is to have sourced candidates within twenty-four to forty-eight hours. After that, sourcing is daily: often one to two intensive days, then about an hour a day until the role closes.',
+   'How long it really takes depends on how hard the search is, how likely the role is to fill, and who else is working it.'],
+  quiz:{kind:'single', title:'Choose your path', prompt:'A req arrives Monday morning for a role similar to one you filled last quarter. The intake is not until Thursday. What do you do?', options:[
+   {text:'Wait until Thursday so you are not searching blind.', ok:false, why:'You know this role well, so you can start now. Waiting three days burns time you could spend on a soft search.'},
+   {text:'Start a soft search now for intel, then refine your plan after the intake.', ok:true, why:'You know the role, so an early soft search is fair game. You use the intake to adjust, not to begin.'},
+   {text:'Submit candidates from your last search right away.', ok:false, why:'You have not reviewed this spec or the intake notes yet. Past candidates are a place to look, not a way around the fit call.'}]}
+},
+/* 3 */
+{ sec:1, title:'Plan before you search', audioLabel:'Plan before you search',
+  intro:'Two steps come before any new search.',
+  bullets:[
+   'Step 1, review the spec: read the job requirements and intake notes, and outline the most important criteria for the role.',
+   'Step 2, check your existing pipeline: recall past applicants and previous searches that surfaced similar candidates, and look through prior submittals for potential fits.'],
+  card:{title:'Ask before you search', items:['What are the true must-haves?','What can the hiring manager flex on?','Who do I already know who might fit?']},
+  reveals:[{label:'What counts as your existing pipeline', items:['Past applicants.','Previous searches that surfaced similar candidates.','Prior submittals.']}],
+  transcript:[
+   'Before you search, plan. First, review the spec. Read the job requirements and intake notes, and write down the most important criteria.',
+   'Second, check your existing pipeline. Think about past applicants and earlier searches that surfaced similar people, and look through prior submittals.',
+   'The questions to keep asking are: what are the true must-haves, what can flex, and who do I already know?'],
+  quiz:{kind:'multi', n:2, title:'Before you open LinkedIn', prompt:'You have just been assigned a new data analyst req. Here are 4 possible first moves. Select the two you do before opening a new LinkedIn search.',
+   whyOk:'Both come first. You decide what matters most, then check who you already know, before spending time on a new search.',
+   whyNo:'Look for the two moves that set up the search: knowing the criteria, and checking your own pipeline. Messaging and posting come later, and only after a decision.',
+   options:[
+   {text:'Read the job requirements and intake notes, and outline the most important criteria.', ok:true},
+   {text:'Look back through past applicants and prior submittals for similar fits.', ok:true},
+   {text:'Send a first-touch message to everyone who comes up in a broad search.', ok:false},
+   {text:'Post the role on Indeed and wait for applicants.', ok:false}]}
+},
+/* 4 */
+{ sec:1, title:'Post or don\'t post?', audioLabel:'The posting decision',
+  bullets:[
+   'Step 3: decide whether the role should be posted publicly.',
+   'Some roles, such as developer roles, tend to attract high volumes of unqualified or fake applicants. That weighs into the decision.',
+   'If posting makes sense: review and edit the screening questions in Bullhorn, then coordinate with the appropriate team member, usually the Director of Recruiting, to post the job.'],
+  tradeTitle:'The trade-off',
+  trade:[{a:'More applicants',b:'More noise to sort'},{a:'Posting the role',b:'Your screening time'}],
+  note:{title:'Good to know', text:'Recruiters do not all decide this the same way. Treat it as a judgment call, not a rule: weigh the role, the market and your time.'},
+  reveals:[{label:'Who posts the job?', right:true, text:'You edit the screening questions in Bullhorn, then coordinate with the appropriate team member, usually the Director of Recruiting, to post it.'}],
+  transcript:[
+   'Next, decide whether to post the role publicly. This is a judgment call.',
+   'Some roles, such as developer roles, attract a lot of unqualified or fake applicants, and that cost weighs into your decision.',
+   'If posting makes sense, review and edit the screening questions in Bullhorn, then coordinate with the appropriate team member, usually the Director of Recruiting, to post the job.'],
+  quiz:{kind:'single', title:'Post or don\'t post', prompt:'A req arrives for a software developer. Roles like this tend to draw high volumes of unqualified or fake applicants. What is your move?', options:[
+   {text:'Post it right away and review every applicant that comes in.', ok:false, why:'The volume of unqualified or fake applicants is a real cost to your time. Weigh it before you post.'},
+   {text:'Weigh the applicant volume. If you do post, edit the Bullhorn screening questions first, then coordinate with the Director of Recruiting to post it.', ok:true, why:'You make the call with the cost in view, and you set up the screening questions before the applicants arrive.'},
+   {text:'Never post developer roles.', ok:false, why:'This is a judgment call, not a rule. Some roles will still be worth posting.'}]}
+},
+/* 5 */
+{ sec:1, title:'Where to spend your hour: choose your channels', audioLabel:'Choosing channels',
+  bullets:[
+   'Call the applicants who immediately come to mind.',
+   'Search Bullhorn for candidates already in the system.',
+   'Search LinkedIn, the primary sourcing tool for most Recruiters.',
+   'Check job boards such as Dice and Indeed for active candidates.',
+   'Use the referral program as a channel, and as a recovery when a strong candidate is not available or interested.'],
+  card:{title:'Decision: where does the next hour go?', items:['Start with the people closest to a yes: applicants you know and candidates already in Bullhorn.','Widen to LinkedIn and job boards as you need more.','Each time, ask: what is the fastest route to a fit candidate?']},
+  note:{title:'Good to know', text:'How useful Bullhorn is varies by Recruiter. Some Recruiters also keep their own notes on candidates outside Bullhorn and check them in future searches.'},
+  reveals:[{label:'Text version: the 10 steps of sourcing', items:[
+   'Step 1. Review the spec.','Step 2. Check your existing pipeline.','Step 3. Decide on a job posting.','Step 4. Call relevant applicants.','Step 5. Search Bullhorn.','Step 6. Search LinkedIn, build an outreach list and send outreach messages.','Step 7. Check job boards.','Step 8. Engage responses.','Step 9. Screen and prioritize.','Step 10. Sustain the pipeline.']}],
+  transcript:[
+   'Now choose where your time goes. The usual order moves from the people closest to a yes toward wider searches.',
+   'Call the applicants who immediately come to mind. Search Bullhorn. Search LinkedIn, which is the primary tool for most Recruiters. Check job boards like Dice and Indeed. And remember the referral program, which is both a channel and a way to recover when a strong candidate is not available.',
+   'Each time, ask yourself: what is the fastest route to a fit candidate?'],
+  quiz:{kind:'single', title:'Where does the next hour go?', prompt:'You have 60 minutes for a new role. Two past applicants come to mind right away, and you have not searched Bullhorn yet. What do you do first?', options:[
+   {text:'Start a wide LinkedIn search, since it is the main sourcing tool.', ok:false, why:'LinkedIn is the primary tool, but the order starts closer to home. People you already know are your fastest route.'},
+   {text:'Call the two applicants, then search Bullhorn.', ok:true, why:'That follows the order: reach out to applicants who come to mind, check the database, then widen to LinkedIn and job boards.'},
+   {text:'Check Dice and Indeed first for active candidates.', ok:false, why:'Job boards come later, after the people and the database you already have.'}]}
+},
+/* 6 */
+{ sec:2, title:'Narrowing the search: LinkedIn', audioLabel:'Narrowing the search',
+  bullets:[
+   'Start with a broad LinkedIn search, then narrow results to a manageable number, ideally under 200, by refining your criteria.',
+   'Build an outreach list: set up a LinkedIn project (or equivalent) and add the qualified people to it.',
+   'Send outreach messages, often a general first-touch message, to those qualified people.'],
+  note:{title:'Why narrow?', text:'You need to read profiles closely enough to make the fit call. A list you cannot review closely is a list you cannot judge.'},
+  reveals:[{label:'Why start broad?', text:'A broad first pass shows you the whole pool. Refining from there is how you get to a number you can review.'}],
+  transcript:[
+   'On LinkedIn, start broad, then narrow. Refine your criteria until you have a manageable number of results, ideally under two hundred.',
+   'Then build an outreach list, using a LinkedIn project or something similar, and add the qualified people to it. Send messages, often a general first-touch message, to those people.',
+   'The narrowing matters because you need to read profiles closely enough to make the fit call. That is the next slide.'],
+  quiz:{kind:'single', title:'Narrowing down', prompt:'Your first LinkedIn search returns about 4,000 profiles. What do you do next?', options:[
+   {text:'Message the first 100 and see who replies.', ok:false, why:'Messaging by position skips the fit call. Outreach goes to people you have judged qualified.'},
+   {text:'Refine the search criteria until you have a manageable number, ideally under 200, then build your outreach list.', ok:true, why:'A smaller list lets you read profiles closely, which is how you make the fit call.'},
+   {text:'Switch to job boards because the search is too big.', ok:false, why:'A big first result is normal. You start broad, then narrow.'}]}
+},
+/* 7 */
+{ sec:2, title:'The fit call: who gets outreach?', audioLabel:'The fit call',
+  bullets:[
+   'The central decision in sourcing is who to reach out to.',
+   'Review the profile closely. Does the person meet roughly 80% or more of what the role requires, with no gaps in the true must-haves?',
+   'Reach out only to people who are genuinely qualified and worth pursuing further.'],
+  card:{title:'The fit test', items:['Are all true must-haves met?','Is roughly 80% or more of the role covered?','Is the person likely active and interested?']},
+  reveals:[
+   {label:'Fit is judged twice', text:'This is the same fit standard you apply more rigorously at the pre-screen, once you have talked with the candidate to confirm it.'},
+   {label:'What if a strong fit is not interested?', right:true, text:'A strong fit who is not active on the market or not interested is a common miss. You can partly recover by asking for referrals and introducing the person to MissionStaff\'s referral program.'}],
+  transcript:[
+   'Here is the central decision in sourcing: who do you reach out to?',
+   'Review the profile closely. Does the person meet roughly eighty percent or more of what the role requires, with no gaps in the true must-haves? This is the same fit standard you apply more rigorously at the pre-screen, once you have talked to the candidate.',
+   'Watch for a second trap: a strong fit who is not active on the market or not interested. If that happens, ask for referrals and introduce them to the referral program.'],
+  quiz:{kind:'sort', title:'Reach out or pass?', prompt:'Role: Data Analyst. Must-haves: SQL, Tableau and 3 or more years of experience. Nice-to-have: Python. For each profile, decide whether to reach out or pass.',
+   choices:['Reach out','Pass'],
+   rows:[
+   {text:'Candidate A: SQL, Tableau, 5 years of experience, Python.', ans:0, why:'All must-haves are met, plus the nice-to-have.'},
+   {text:'Candidate B: SQL, Tableau, 4 years of experience, no Python.', ans:0, why:'All must-haves are met. Python is only a nice-to-have, so this is still a fit.'},
+   {text:'Candidate C: Tableau, Python, 6 years of experience, no SQL.', ans:1, why:'SQL is a true must-have. Strength elsewhere does not cover a must-have gap.'},
+   {text:'Candidate D: SQL, Tableau, Python, 1 year of experience.', ans:1, why:'The role needs 3 or more years. That is a must-have gap, even with the right tools.'}]}
+},
+/* 8 */
+{ sec:2, title:'Managing time across roles and recruiters', audioLabel:'Managing your time',
+  bullets:[
+   'Prioritize your sourcing time between roles. A more urgent or more fillable role may take precedence, and a lower-priority role pauses for now.',
+   'When several Recruiters work the same role, decide when to pause sourcing until feedback comes in on resumes already submitted, instead of sourcing in parallel.',
+   'Keep sourcing daily as feedback comes in, and keep a second group of qualified people ready in case the first batch does not convert.'],
+  card:{title:'Your priority rules', items:['Urgent or more fillable roles come first.','Pause parallel sourcing until feedback arrives.','Keep a second group of qualified people ready.']},
+  reveals:[
+   {label:'Text version of the daily rhythm', items:['Days 1 to 2: intensive sourcing, often.','After that: about an hour a day until the role closes.','Throughout: respond to feedback, and keep a second group ready.']},
+   {label:'Coordinating with other Recruiters', right:true, text:'When several Recruiters work the same role, coordinate to avoid duplicated effort, and to surface strategies one of you may not have considered.'}],
+  transcript:[
+   'You will rarely have just one role. Sometimes a more urgent or more fillable role takes precedence, and sourcing on a lower-priority role pauses for a while.',
+   'When several Recruiters work the same role, decide when to pause sourcing until feedback comes in on resumes already submitted, instead of sourcing in parallel. Coordinate to avoid duplicated effort.',
+   'And keep a second group of qualified people ready in case the first batch does not convert.'],
+  quiz:{kind:'multi', n:2, title:'Spend the hour', prompt:'You have 1 hour today and 3 roles. Role A is urgent and easy to fill. Role B has another Recruiter on it, and you are still waiting on feedback for resumes already submitted. Role C is lower priority. Select the two moves that fit.',
+   whyOk:'An urgent, fillable role takes precedence. Sourcing in parallel on Role B only duplicates effort until feedback arrives. Role C waits.',
+   whyNo:'Look for the two moves that match the judgment calls: urgent and fillable roles come first, and parallel sourcing pauses until feedback comes in.',
+   options:[
+   {text:'Put the hour on Role A.', ok:true},
+   {text:'Pause new sourcing on Role B until feedback comes in on the submitted resumes.', ok:true},
+   {text:'Split the hour evenly across all three roles.', ok:false},
+   {text:'Keep sourcing Role B in parallel with the other Recruiter.', ok:false}]}
+},
+/* 9 */
+{ sec:2, title:'When to escalate', audioLabel:'When to escalate',
+  bullets:[
+   'Keep asking: should I keep pushing, or is this role un-fillable in its current state?',
+   'If it looks un-fillable, flag it to the Account Manager. It is then the AM\'s call whether to raise the obstacle with the client.',
+   'Loop in the AM when you are stuck, for their view on search strategy or to clear up anything ambiguous in the job description or intake.',
+   'When a search stalls, bounce ideas off the broader recruiting team.'],
+  card:{title:'Your escalation checklist', items:['Is the role fillable as it stands?','Can I name the obstacle?','Have I flagged the Account Manager?']},
+  reveals:[
+   {label:'Four things that can make a role un-fillable', terms:true, items:['Salary: the pay is off for the market.','Location: the candidates are not where the role is.','Skill set: the combination asked for is rare.','Timing: the role needs to be filled faster than the market allows.']},
+   {label:'Why escalation breaks down', right:true, text:'Recruiters need to flag difficulties early. The AM, in turn, needs to relay them to the client, and sometimes hesitates for fear the client will look elsewhere.'}],
+  transcript:[
+   'Sometimes the right move is to stop pushing. Ask whether the role is fillable in its current state. Salary, location, skill set and timing can all make it difficult.',
+   'When that happens, flag it to the Account Manager early. It is then the Account Manager\'s call whether to raise the obstacle with the client.',
+   'Loop the AM in when you are stuck, and bounce ideas off the broader recruiting team when a search stalls.'],
+  quiz:{kind:'single', title:'When to escalate', prompt:'It is day 4 on a role. You have contacted many well-matched people, and the replies keep ending the same way: the pay is too low for the market. What do you do?', options:[
+   {text:'Keep refining the same search quietly for another week.', ok:false, why:'A repeated pattern is a signal. Sitting on it delays a decision only the AM and client can make.'},
+   {text:'Flag it to the Account Manager now, with what you are hearing, so the AM can decide whether to raise it with the client.', ok:true, why:'You surface the obstacle early, and the AM decides whether to raise it with the client.'},
+   {text:'Contact the client yourself and tell them the pay needs to go up.', ok:false, why:'Whether to raise an obstacle with the client is the Account Manager\'s call.'}]}
+},
+/* 10 */
+{ sec:2, title:'In Summary: Common Failure Points', audioLabel:'Failure points and wrap-up',
+  bullets:[
+   'Reaching out to someone who is not a fit, or who is a strong fit but is not active or interested. Partial recovery: ask for referrals and introduce the referral program.',
+   'Communication breakdowns among the client, the Account Manager and you. A client may withhold information such as internal candidates already in consideration, candidates from other channels, budget issues, or organizational changes.',
+   'Not flagging search difficulties. The AM may also hesitate to relay them, for fear the client looks elsewhere.'],
+  note:{title:'Before you submit', text:'Only submit candidates you genuinely believe will hold up to client scrutiny.'},
+  download:true,
+  reveals:[
+   {label:'The output of sourcing', items:['You prescreen each candidate and confirm their interest.','You write up a submission for the Account Manager, who sends it to the client.','The AM receives fully vetted candidate profiles, ready for client interviews.']},
+   {label:'Tools used', terms:true, items:['LinkedIn: the primary sourcing tool for most Recruiters, for searching and outreach.','Bullhorn: existing candidates, posting screening questions and submittals. How useful it is varies by Recruiter.','Job boards: Dice, Indeed and similar, for active candidates.','Referral program: a sourcing channel and a recovery strategy.','Personal notes: some Recruiters keep their own notes on candidates and reference them in future searches.']},
+   {label:'Collaboration points', right:true, items:['The Account Manager, throughout the search.','Other MissionStaff Recruiters on the same role.','The broader recruiting team, when a search stalls.']}],
+  transcript:[
+   'Two things most often go wrong. One: reaching out to someone who is not a fit, or who is a strong fit but not active or interested. You can partly recover by asking for referrals.',
+   'Two: communication breakdowns among the client, the Account Manager and you. Clients may hold back information, and Account Managers may hesitate to raise difficulties. So flag problems early and clearly.',
+   'The output of sourcing is fully vetted candidates, ready for client interviews. Only submit people you believe will hold up to client scrutiny.'],
+  quiz:{kind:'single', stack:true, title:'Spot the mistake', prompt:'Read this exchange on a role that is 11 days old. Select the line where the Recruiter makes the mistake.', options:[
+   {text:'Account Manager: "Where are we on the data analyst role?"', ok:false, why:'A normal check-in. This is your chance to give a straight answer.'},
+   {text:'Recruiter: "Eleven days in. Two interested candidates both miss a must-have, and pay looks like the blocker. Can we talk about raising it with the client?"', ok:false, why:'This is what flagging looks like: specific, early, and aimed at a decision.'},
+   {text:'Account Manager: "Let\'s hold off. I don\'t want the client to start looking elsewhere."', ok:false, why:'This is a known breakdown, because AMs can hesitate to raise difficulties. It is the AM speaking, and it is why the next line matters.'},
+   {text:'Recruiter: "Okay. I will keep going and not bring it up again."', ok:true, why:'Recruiters need to flag search difficulties proactively. Dropping it leaves the search stuck. Keep bringing the facts back, and bounce ideas off the broader recruiting team.'}]}
+}
+];
+const N = S.length;
+
+/* ============ STATE ============ */
+let st = {i:0, open:{}, tr:false, picks:{}, sort:{}, chk:{}, practice:false, playing:false};
+const aud = new Audio();
+aud.addEventListener('ended', ()=>{ st.playing=false; render('audio'); });
+
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const slide = document.getElementById('slide');
+const live = document.getElementById('live');
+let lastFb = '';
+
+/* ============ QUIZ ============ */
+const FB = {ok:'✓ Correct.', no:'✗ Not quite.'};
+function quizHtml(i){
+  const q = S[i].quiz; if(!q) return {html:'', fb:''};
+  let body = '', fb = '';
+  const head = `<div class="kick">Quick check · ${esc(q.title)}</div><p class="pr">${esc(q.prompt)}</p>`;
+  const fbBox = (cls,label,why)=>`<div class="fb ${cls}"><strong>${esc(label)}</strong> ${esc(why)}</div>`;
+  if(q.kind==='conf' || q.kind==='single'){
+    const pk = st.picks[i]; const o = pk!=null ? q.options[pk] : null; const conf = q.kind==='conf';
+    body = `<div class="opts${q.stack?' stack':''}" role="group" aria-label="${esc(q.title)} options">` + q.options.map((op,x)=>{
+      const on = pk===x; const mark = on ? (conf?'Your pick: ':(op.ok?'✓ ':'✗ ')) : '';
+      return `<button type="button" class="opt" data-act="pick" data-x="${x}" data-fk="pick-${x}" aria-pressed="${on}">${on?'<strong>'+mark+'</strong>':''}${esc(op.text)}</button>`;
+    }).join('') + `</div>`;
+    if(o){
+      const good = conf || o.ok;
+      const label = conf ? 'Noted.' : (o.ok?FB.ok:FB.no);
+      const why = o.why + (conf||o.ok ? '' : ' Try another option.');
+      body += fbBox(good?'ok':'no', label, why); fb = label+' '+why;
+    }
+  } else if(q.kind==='multi'){
+    const pk = st.picks[i]||[]; const done = pk.length===q.n; const allOk = done && pk.every(x=>q.options[x].ok);
+    body = `<div class="opts" role="group" aria-label="${esc(q.title)} options. Select ${q.n}.">` + q.options.map((op,x)=>{
+      const on = pk.indexOf(x)>=0; const mark = on ? (done?(op.ok?'✓ ':'✗ '):'Selected: ') : '';
+      return `<button type="button" class="opt" data-act="pick" data-x="${x}" data-fk="pick-${x}" aria-pressed="${on}">${on?'<strong>'+mark+'</strong>':''}${esc(op.text)}</button>`;
+    }).join('') + `</div>`;
+    if(done){ const label = allOk?FB.ok:FB.no; const why = allOk?q.whyOk:q.whyNo; body += fbBox(allOk?'ok':'no', label, why); fb = label+' '+why; }
+  } else if(q.kind==='sort'){
+    const sv = st.sort[i]||{}; const c = !!st.chk[i];
+    const nOk = q.rows.filter((r,x)=>sv[x]===r.ans).length;
+    body = `<div class="rows">` + q.rows.map((r,x)=>{
+      const v = sv[x]; const ok = v===r.ans;
+      const mark = v==null ? '✗ No answer chosen' : (ok?'✓ Correct':'✗ Not quite');
+      return `<div class="row ${c?(ok?'ok':'no'):''}"><div class="q" id="rq-${x}">${esc(r.text)}</div>
+        <select data-act="sel" data-r="${x}" data-fk="sel-${x}" aria-labelledby="rq-${x}"><option value="">Choose…</option>${q.choices.map((ch,y)=>`<option value="${y}"${v===y?' selected':''}>${esc(ch)}</option>`).join('')}</select>
+        ${c?`<p class="why"><strong>${mark}.</strong> ${esc(r.why)}</p>`:''}</div>`;
+    }).join('') + `</div>
+      <div class="actions"><button type="button" class="btn pink" data-act="check" data-fk="check">Check my answers</button><button type="button" class="btn" data-act="reset" data-fk="reset">Start over</button></div>`;
+    if(c){ fb = nOk+' of '+q.rows.length+' correct.'; body += `<div class="fb ${nOk===q.rows.length?'ok':'no'}"><strong>${fb}</strong>${nOk===q.rows.length?'':' Adjust your answers and check again.'}</div>`; }
+  }
+  return {html:`<div class="quiz">${head}${body}</div>`, fb};
+}
+
+/* ============ SLIDE ============ */
+function revealHtml(i, list){
+  const s = S[i];
+  return list.map(r=>{
+    const k = s.reveals.indexOf(r); const key = i+'-'+k; const o = !!st.open[key]; const id = 'rv-'+key;
+    const inner = r.text ? `<p>${esc(r.text)}</p>` : `<ul>${r.items.map(it=>{
+      const c = r.terms ? it.indexOf(':') : -1;
+      return c>0 ? `<li><strong>${esc(it.slice(0,c+1))}</strong>${esc(it.slice(c+1))}</li>` : `<li>${esc(it)}</li>`;
+    }).join('')}</ul>`;
+    return `<div><button type="button" class="tog" data-act="rv" data-k="${key}" data-fk="rv-${key}" aria-expanded="${o}" aria-controls="${id}"><span>${esc(r.label)}</span><span class="sign" aria-hidden="true">${o?'–':'+'}</span></button>
+      <div class="panel" id="${id}"${o?'':' hidden'}>${inner}</div></div>`;
+  }).join('');
+}
+function slideHtml(i){
+  const s = S[i]; const hasAud = !!AUDIO[i];
+  const left = [], right = [];
+  /* transcript / audio block */
+  left.push(`<div class="audio">
+    <div class="lab" id="aud-label">${hasAud?'Listen':'Transcript'}: ${esc(s.audioLabel)}</div>
+    ${hasAud?`<button type="button" class="btn dark big" data-act="audio" data-fk="audio" aria-describedby="aud-label">${st.playing?'⏸ Pause audio':'▶ Play audio'}</button>`:`<p class="soon">Audio for this slide is coming soon. Read the transcript below.</p>`}
+    <button type="button" class="tog" style="margin-top:10px" data-act="tr" data-fk="tr" aria-expanded="${st.tr}" aria-controls="tr-1"><span>Transcript</span><span class="sign" aria-hidden="true">${st.tr?'–':'+'}</span></button>
+    <div class="tr" id="tr-1"${st.tr?'':' hidden'}>${s.transcript.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>`);
+  if(s.intro) left.push(`<p class="intro">${esc(s.intro)}</p>`);
+  left.push(`<ul class="bul">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`);
+  if(s.trade){
+    left.push(`<h2 style="margin-top:24px">${esc(s.tradeTitle)}</h2><ul class="trade">${s.trade.map(t=>`<li><span class="sr">${esc(t.a)} versus ${esc(t.b)}</span><span class="side" aria-hidden="true">${esc(t.a)}</span><span class="vs" aria-hidden="true">VS</span><span class="side" aria-hidden="true">${esc(t.b)}</span></li>`).join('')}</ul>`);
+  }
+  if(s.flow){
+    left.push(`<div class="flow" role="img" aria-label="${esc(s.flow.aria)}">${s.flow.steps.map((f,x)=>`<div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px"><div class="box"><strong>${x+1}. ${esc(f.who)}</strong><br>${esc(f.what)}</div>${x<s.flow.steps.length-1?'<span class="arr" aria-hidden="true">↓</span>':''}</div>`).join('')}</div>`);
+  }
+  const rl = s.reveals.filter(r=>!r.right), rr = s.reveals.filter(r=>r.right);
+  if(rl.length) left.push(`<div class="revs">${revealHtml(i, rl)}</div>`);
+  /* right column */
+  if(s.card) right.push(`<div class="dark-card"><div class="t">${esc(s.card.title)}</div><ol>${s.card.items.map((t,x)=>`<li><span class="n" aria-hidden="true">${x+1}</span><span>${esc(t)}</span></li>`).join('')}</ol></div>`);
+  if(s.note) right.push(`<div class="dark-card"><div class="t">${esc(s.note.title)}</div><p>${esc(s.note.text)}</p></div>`);
+  if(s.download) right.push(`<div class="dark-card"><div class="t">Your decision guide</div>
+    <img src="sourcing-decision-guide.png" alt="Preview of the one-page Sourcing decision guide, with the fit test, the time-box, escalation signals and a pre-submit check.">
+    <a class="dl" href="sourcing-decision-guide.pdf" download="Sourcing-Decision-Guide.pdf">Download the guide (PDF)</a>
+    <p style="margin-top:18px;font-weight:700">Fit call. Time-box. Escalate early.</p></div>`);
+  if(rr.length) right.push(`<div class="revs ${s.card||s.note||s.download?'':'first'}">${revealHtml(i, rr)}</div>`);
+  const qz = quizHtml(i);
+  const last = i===N-1;
+  return {html:`<h1 id="h1" tabindex="-1"><span class="sr">Slide ${i+1} of ${N}: </span>${esc(s.title)}</h1>
+    <div class="grid right-wrap"><div>${left.join('')}</div><div class="right">${right.join('')}</div></div>
+    ${qz.html}
+    ${st.practice?'<div class="practice" role="status"><strong>Practice starts here.</strong> [Link to practice activity goes here]</div>':''}
+    <nav aria-label="Slide navigation">
+      <button type="button" class="btn big" data-act="back" data-fk="back"${i===0?' disabled':''}>← Back</button>
+      ${last?'<button type="button" class="btn pink big" data-act="practice" data-fk="practice" style="font-weight:800;letter-spacing:.03em">START PRACTICE</button>':'<button type="button" class="btn dark big" data-act="next" data-fk="next">Next →</button>'}
+    </nav>`, fb:qz.fb};
+}
+function render(focusKey){
+  const i = st.i; const v = slideHtml(i);
+  slide.innerHTML = v.html;
+  document.getElementById('seclabel').textContent = SECTIONS[S[i].sec];
+  document.getElementById('ptext').textContent = 'Slide '+(i+1)+' of '+N;
+  const pb = document.getElementById('pb');
+  pb.setAttribute('aria-valuemax', N); pb.setAttribute('aria-valuenow', i+1); pb.setAttribute('aria-valuetext','Slide '+(i+1)+' of '+N);
+  document.getElementById('pbf').style.width = ((i+1)/N*100)+'%';
+  document.title = 'Slide '+(i+1)+': '+S[i].title+' | Sourcing | MissionStaff';
+  if(focusKey){ const el = slide.querySelector('[data-fk="'+focusKey+'"]'); if(el) el.focus(); }
+  if(v.fb && v.fb!==lastFb) live.textContent = v.fb;
+  lastFb = v.fb;
+}
+function go(d){
+  const n = Math.min(N-1, Math.max(0, st.i+d)); if(n===st.i) return;
+  aud.pause(); aud.currentTime = 0;
+  st.i = n; st.open = {}; st.tr = false; st.practice = false; st.playing = false; lastFb = '';
+  if(AUDIO[n]) aud.src = AUDIO[n];
+  render(); window.scrollTo(0,0); document.getElementById('h1').focus();
+}
+
+/* ============ EVENTS ============ */
+slide.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b || b.tagName==='SELECT') return;
+  const a = b.dataset.act, i = st.i, q = S[i].quiz, fk = b.dataset.fk;
+  if(a==='next') return go(1);
+  if(a==='back') return go(-1);
+  if(a==='practice'){ st.practice = true; return render(fk); }
+  if(a==='tr'){ st.tr = !st.tr; return render(fk); }
+  if(a==='rv'){ st.open[b.dataset.k] = !st.open[b.dataset.k]; return render(fk); }
+  if(a==='audio'){
+    if(!aud.src || aud.src.indexOf(AUDIO[i])<0) aud.src = AUDIO[i];
+    if(aud.paused){ aud.play(); st.playing = true; } else { aud.pause(); st.playing = false; }
+    return render(fk);
+  }
+  if(a==='pick'){
+    const x = +b.dataset.x;
+    if(q.kind==='multi'){ const cur = (st.picks[i]||[]).slice(); const at = cur.indexOf(x); if(at>=0) cur.splice(at,1); else { cur.push(x); if(cur.length>q.n) cur.shift(); } st.picks[i] = cur; }
+    else st.picks[i] = x;
+    return render(fk);
+  }
+  if(a==='check'){ st.chk[i] = true; return render(fk); }
+  if(a==='reset'){ st.sort[i] = {}; st.chk[i] = false; lastFb = ''; return render(fk); }
+});
+slide.addEventListener('change', e=>{
+  const s = e.target; if(s.dataset.act!=='sel') return;
+  const i = st.i; const sv = Object.assign({}, st.sort[i]||{});
+  if(s.value==='') delete sv[s.dataset.r]; else sv[s.dataset.r] = +s.value;
+  st.sort[i] = sv; st.chk[i] = false; render(s.dataset.fk);
+});
+document.addEventListener('keydown', e=>{
+  const t = e.target.tagName; if(t==='SELECT'||t==='INPUT'||t==='TEXTAREA'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1);
+});
+if(AUDIO[0]) aud.src = AUDIO[0];
+render();
+</script>
+</body>
+</html>
